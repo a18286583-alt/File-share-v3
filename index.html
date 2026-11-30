@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<meta name="description" content="نقل مباشر وآمن للملفات بين أجهزتك عبر Wi-Fi أو Hotspot">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<title>SHARE HUB</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-v="dash" aria-label="SHARE HUB الرئيسية">
+      <span class="brand-mark">⇄</span>
+      <span class="brand-copy"><strong>SHARE HUB</strong><small>LOCAL FILE TRANSFER</small></span>
+    </a>
+    <div class="side-caption">القائمة الرئيسية</div>
+    <nav class="nav-list" aria-label="التنقل الرئيسي">
+      <button data-v="dash" class="on"><i>⌂</i><span>الرئيسية</span></button>
+      <button data-v="dev"><i>⌁</i><span>الأجهزة والاتصال</span><b id="navdev" class="nav-count">0</b></button>
+      <button data-v="send"><i>↑</i><span>إرسال الملفات</span></button>
+      <button data-v="recv"><i>↓</i><span>استقبال الملفات</span></button>
+      <button data-v="hist"><i>◷</i><span>سجل النقل</span></button>
+      <button data-v="set"><i>⚙</i><span>الإعدادات</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="secure-mini"><span class="secure-icon">⌑</span><div><b>اتصال مباشر</b><small>لا يوجد خادم وسيط</small></div></div>
+      <small class="version">SHARE HUB · PRO INTERFACE</small>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div><span class="eyebrow">مساحة النقل المحلية</span><h1 id="pageTitle">مرحباً بك في SHARE HUB</h1></div>
+      <div class="top-actions"><span class="local-badge"><i></i> يعمل عبر الشبكة المحلية</span><span class="avatar">SH</span></div>
+    </header>
+
+    <section id="dash" class="view on">
+      <div class="hero glass">
+        <div class="hero-copy">
+          <span class="hero-tag"><i></i> FAST · PRIVATE · DIRECT</span>
+          <h2>ملفاتك تنتقل، <em>مباشرةً.</em></h2>
+          <p>شارك الصور والفيديوهات والمستندات بين أجهزتك عبر Wi-Fi أو نقطة الاتصال، دون رفع ملفاتك إلى خادم خارجي.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-v="send"><span>↑</span> ابدأ الإرسال</button>
+            <button class="btn secondary" data-v="dev"><span>⌁</span> ربط جهاز جديد</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="device device-left"><span>▣</span><small>جهازك</small></div>
+          <div class="transfer-beam"><i></i><i></i><i></i><i></i></div>
+          <div class="device device-right"><span>▤</span><small>الجهاز الآخر</small></div>
+          <div class="lock-chip">⌑ <small>DTLS</small></div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">نظرة عامة</span><h2>حالة النقل</h2></div><span class="live-label"><i></i> مباشر</span></div>
+      <div class="stats">
+        <article class="stat-card glass"><div class="stat-icon cyan">⌁</div><small>السرعة الحالية</small><b><span id="spd">0.00</span><em> MB/s</em></b><span class="stat-foot">سرعة النقل اللحظية</span></article>
+        <article class="stat-card glass"><div class="stat-icon violet">↑</div><small>إجمالي المُرسَل</small><b id="sent">0 B</b><span class="stat-foot">من هذا الجهاز</span></article>
+        <article class="stat-card glass"><div class="stat-icon blue">↓</div><small>إجمالي المُستقبَل</small><b id="recvd">0 B</b><span class="stat-foot">إلى هذا الجهاز</span></article>
+        <article class="stat-card glass"><div class="stat-icon green">▣</div><small>أجهزة متصلة</small><b id="ndev">0</b><span class="stat-foot">اتصالات مباشرة</span></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel glass">
+          <div class="panel-head"><div><span class="eyebrow">ابدأ الآن</span><h3>ماذا تريد أن تفعل؟</h3></div><span class="panel-symbol">✦</span></div>
+          <div class="action-tiles">
+            <button class="action-tile send-tile" data-v="send"><span class="tile-icon">↑</span><b>إرسال ملفات</b><small>اختر الملفات والجهاز المستقبِل</small><span class="tile-arrow">←</span></button>
+            <button class="action-tile receive-tile" data-v="recv"><span class="tile-icon">↓</span><b>استقبال ملفات</b><small>ابقَ جاهزاً لقبول الملفات الواردة</small><span class="tile-arrow">←</span></button>
+          </div>
+        </article>
+        <article class="panel glass connection-panel">
+          <div class="panel-head"><div><span class="eyebrow">حالة الشبكة</span><h3>الاتصال المحلي</h3></div><span class="network-icon">⌁</span></div>
+          <div id="net" class="network-state"><i></i><span>جاهز — بدون إنترنت</span></div>
+          <p>اربط الهاتفين بنفس شبكة Wi-Fi أو بنقطة اتصال واحدة، ثم أنشئ اتصالاً باستخدام QR.</p>
+          <button class="text-button" data-v="dev">إدارة الأجهزة <span>←</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="dev" class="view">
+      <div class="page-intro"><span class="eyebrow">PAIR DEVICES</span><h2>الأجهزة والاتصال</h2><p>اربط جهازين بمسح رمز QR. لا يلزم حساب أو خادم أو اتصال بالإنترنت.</p></div>
+      <div class="connect-grid">
+        <article class="connect-card glass"><div class="connect-icon purple">▦</div><span class="eyebrow">الجهاز الأول</span><h3>إنشاء رمز اتصال</h3><p>أنشئ رمز QR واعرضه للجهاز الآخر حتى يمسحه بالكاميرا.</p><button class="btn primary" id="mk">إنشاء رمز اتصال <span>←</span></button></article>
+        <article class="connect-card glass"><div class="connect-icon cyan">⌗</div><span class="eyebrow">الجهاز الثاني</span><h3>مسح رمز جهاز</h3><p>افتح الكاميرا وامسح الرمز المعروض على الجهاز الأول.</p><button class="btn secondary" id="jn">مسح رمز جهاز <span>←</span></button></article>
+      </div>
+      <div class="panel glass device-panel"><div class="panel-head"><div><span class="eyebrow">CONNECTED DEVICES</span><h3>الأجهزة المتاحة</h3></div><span class="count-chip"><b id="devcount">0</b> متصل</span></div><ul id="devs" class="device-list"></ul></div>
+    </section>
+
+    <section id="send" class="view">
+      <div class="page-intro"><span class="eyebrow">SEND FILES</span><h2>إرسال الملفات</h2><p>اختر الملفات أو مجلداً كاملاً، ثم حدد الجهاز الذي تريد الإرسال إليه.</p></div>
+      <div class="send-layout">
+        <div class="panel glass send-form">
+          <label class="field-label" for="target">الجهاز المستقبِل</label><select id="target"></select>
+          <div class="drop-zone"><div class="drop-symbol">↑</div><b>اختر ما تريد إرساله</b><small>الملفات تبقى على جهازك حتى بدء النقل</small>
+            <div class="pick-actions"><label class="btn secondary">▤ اختيار ملفات<input id="pick" type="file" multiple hidden></label><label class="btn secondary">▧ اختيار مجلد<input id="pickdir" type="file" webkitdirectory hidden></label></div>
+            <p id="sel" class="selection-note">لم يتم اختيار أي ملفات بعد</p>
+          </div>
+          <button class="btn primary send-submit" id="go">بدء إرسال الملفات <span>←</span></button>
+        </div>
+        <aside class="tip-card glass"><div class="tip-icon">⌑</div><h3>خصوصيتك أولاً</h3><p>يتم نقل البيانات مباشرة بين الجهازين عبر قناة WebRTC مشفّرة. لا تمر ملفاتك عبر خادم وسيط.</p><div class="tip-line"><i></i> تشفير DTLS</div><div class="tip-line"><i></i> تحقق سلامة SHA-256</div><div class="tip-line"><i></i> موافقة المستقبِل مطلوبة</div></aside>
+      </div>
+      <div class="transfer-panel"><div class="panel-head"><div><span class="eyebrow">OUTGOING QUEUE</span><h3>عمليات الإرسال</h3></div></div><div id="jo"></div></div>
+    </section>
+
+    <section id="recv" class="view">
+      <div class="page-intro"><span class="eyebrow">RECEIVE FILES</span><h2>استقبال الملفات</h2><p>اتصل بالجهاز المرسِل، وستظهر لك طلبات الملفات لتوافق عليها قبل استقبالها.</p></div>
+      <div class="receive-banner glass"><div class="receive-pulse">↓</div><div><b>أنت جاهز للاستقبال</b><p>اترك هذه الصفحة مفتوحة. سيظهر طلب الموافقة عند محاولة جهاز آخر إرسال ملف إليك.</p></div></div>
+      <div class="transfer-panel"><div class="panel-head"><div><span class="eyebrow">INCOMING QUEUE</span><h3>الملفات الواردة</h3></div></div><div id="ji"></div></div>
+    </section>
+
+    <section id="hist" class="view">
+      <div class="page-intro"><span class="eyebrow">TRANSFER HISTORY</span><h2>سجل النقل</h2><p>راجع عمليات الإرسال والاستقبال السابقة على هذا الجهاز.</p></div>
+      <div class="panel glass"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>آخر العمليات</h3></div><button class="btn secondary small-btn" id="clr">مسح السجل</button></div><ul id="hl" class="history-list"></ul></div>
+    </section>
+
+    <section id="set" class="view">
+      <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h2>الإعدادات</h2><p>خصص اسم جهازك وطريقة ظهوره للأجهزة الأخرى.</p></div>
+      <div class="panel glass settings-panel"><div class="settings-avatar">SH</div><div class="settings-copy"><h3>اسم هذا الجهاز</h3><p>سيظهر هذا الاسم للطرف الآخر عند الاتصال.</p><div class="settings-row"><input id="dn" maxlength="30" placeholder="اسم الجهاز"><button class="btn primary" id="sv">حفظ التغييرات</button></div></div></div>
+      <div class="notice glass"><span>⌑</span><div><b>حول الأمان والخصوصية</b><p>الاتصال بين الجهازين مشفّر باستخدام DTLS. تُفحص سلامة الملفات عبر SHA-256 بعد اكتمال النقل. لا تستخدم قبول الملفات التلقائي مع أجهزة غير موثوقة.</p></div></div>
+    </section>
+
+    <footer class="footer"><span>SHARE HUB</span><span>نقل محلي مباشر · ملفاتك تبقى بين أجهزتك</span></footer>
+  </main>
+</div>
+
+<dialog id="dlg" class="glass modal"><div class="modal-mark">↓</div><span class="eyebrow">INCOMING REQUEST</span><h3>طلب استقبال ملف</h3><p id="dmsg"></p><p id="dapk" hidden class="warn">⚠ ملف تطبيق APK. لا تثبّت إلا التطبيقات من مصادر تثق بها.</p><label class="auto-label"><input type="checkbox" id="auto"> قبول باقي الملفات من هذا الجهاز تلقائياً (عدا APK)</label><div class="acts"><button class="btn primary" id="yes">قبول الملف</button><button class="btn secondary" id="no">رفض</button></div></dialog>
+<dialog id="lk" class="glass modal link-modal"><div class="modal-top"><span class="eyebrow">SECURE DEVICE PAIRING</span><button class="icon-close" id="cls" aria-label="إغلاق">×</button></div><p id="step" class="step-text"></p><video id="vid" playsinline muted hidden></video><canvas id="qrc" hidden></canvas><textarea id="paste" rows="3" placeholder="أو الصق نص الرمز هنا"></textarea><div class="acts"><button class="btn secondary" id="usepaste">استخدام النص</button><button class="btn primary" id="nxt" hidden>التالي: مسح رمز الرد</button></div></dialog>
+<script src="qr.js" defer></script><script src="security.js" defer></script><script src="webrtc.js" defer></script><script src="transfer.js" defer></script><script src="app.js" defer></script></body></html>
